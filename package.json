@@ -1,0 +1,41 @@
+{
+  "name": "margincore",
+  "version": "0.1.0",
+  "description": "Unit-aware product costing and margin analysis for small businesses \u2014 restaurants, retail, and jewelry. Zero dependencies.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Rihan Patel",
+  "keywords": [
+    "margin",
+    "costing",
+    "bill-of-materials",
+    "pricing",
+    "unit-conversion",
+    "small-business",
+    "restaurant",
+    "retail",
+    "jewelry",
+    "profit"
+  ],
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "import": "./src/index.js"
+    }
+  },
+  "main": "./src/index.js",
+  "files": [
+    "src",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "test": "node --test",
+    "demo": "node examples/demo.js"
+  },
+  "types": "./src/index.d.ts"
+}

@@ -1,0 +1,37 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node: [18, 20, 22]
+    name: test (node ${{ matrix.node }})
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+      # Zero runtime dependencies, so there is nothing to install.
+      - name: Run tests
+        run: node --test
+      - name: Run demo (smoke test)
+        run: node examples/demo.js
+
+  typecheck:
+    runs-on: ubuntu-latest
+    name: typecheck declarations
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Validate TypeScript declarations
+        run: npx -y -p typescript tsc --noEmit --strict --skipLibCheck src/index.d.ts

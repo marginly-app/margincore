@@ -1,0 +1,17 @@
+# Dependencies (there are none, but never commit them if that changes)
+node_modules/
+
+# Environment / secrets — never belong in this repo
+.env
+.env.*
+*.local
+
+# OS / editor noise
+.DS_Store
+*.log
+.vscode/
+.idea/
+
+# Build output (none today; reserved)
+dist/
+coverage/
